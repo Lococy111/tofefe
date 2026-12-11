@@ -77,6 +77,7 @@
     .input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .btn-primary { width: 100%; height: 46px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--clover-glow), var(--accent)); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 6px; transition: opacity 0.15s, transform 0.1s; }
     .btn-primary:active { transform: scale(0.99); opacity: 0.92; }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
     .auth-error { color: #f87171; font-size: 13px; margin-top: 12px; display: none; }
     .auth-lang-hint { color: var(--warn-text); font-size: 12px; margin-top: -6px; margin-bottom: 10px; min-height: 16px; }
 
@@ -100,7 +101,7 @@
     .tab-panel.active { display: flex; }
 
     .chats-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px 6px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .chats-toolbar-label { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .chats-toolbar-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
     .btn-create-group { padding: 6px 12px; border-radius: 999px; border: none; background: linear-gradient(135deg, var(--clover-glow), var(--accent)); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: opacity 0.15s; }
     .btn-create-group:hover { opacity: 0.92; }
 
@@ -121,7 +122,6 @@
     .btn-small.secondary { background: var(--bg-field); color: var(--text-main); border: 1px solid var(--border); }
     .btn-small.danger { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
 
-    /* Flat unrounded central chat/contact list with bottom clearance for raised pill nav */
     .scroll-list { flex: 1 1 auto; overflow-y: auto; padding: 0 0 calc(24px + var(--bottom-pill-reserve)); display: flex; flex-direction: column; gap: 0; border-radius: 0; }
     .empty-state { text-align: center; color: var(--text-muted); font-size: 14px; margin: auto 0; padding: 24px 16px; line-height: 1.5; }
 
@@ -183,7 +183,6 @@
       gap: 5px;
       transition: background 0.16s ease, color 0.16s ease;
       white-space: nowrap;
-      padding: 0 6px;
     }
     .pill-tab-btn svg {
       width: 16px;
@@ -201,13 +200,7 @@
       box-shadow: 0 4px 14px rgba(152, 71, 199, 0.35);
     }
 
-    /* Profile & Settings Tab */
-    .settings-subnav { display: flex; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--bg-header); flex-shrink: 0; }
-    .settings-subtab-btn { flex: 1; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-field); color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
-    .settings-subtab-btn.active { background: var(--accent-soft); color: var(--text-main); border-color: var(--accent); }
-    .settings-subpanel { display: none; flex: 1 1 auto; flex-direction: column; overflow: hidden; min-height: 0; }
-    .settings-subpanel.active { display: flex; }
-
+    /* Profile Tab */
     .profile-wrap { flex: 1 1 auto; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; padding-bottom: calc(28px + var(--bottom-pill-reserve)); }
     .profile-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .profile-label { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; display: block; }
@@ -220,8 +213,6 @@
     .profile-textarea:focus { border-color: var(--accent); }
     .save-status { font-size: 12px; color: #d896f5; min-height: 18px; margin-top: 6px; }
     body.light-theme .save-status { color: #5c1c7d; }
-    .save-status.error { color: #f87171; }
-    body.light-theme .save-status.error { color: #b91c1c; }
 
     /* Chat Room Screen */
     .room-screen { display: none; flex: 1; height: 100%; flex-direction: column; background: var(--bg-chat); }
@@ -239,31 +230,13 @@
     .room-placeholder { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; padding: 24px; text-align: center; }
     .room-placeholder-pill { background: var(--bg-card); border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; }
 
-    .room-header { position: relative; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; border-bottom: 1px solid var(--border); background: var(--bg-header); display: flex; align-items: center; gap: 10px; flex-shrink: 0; min-height: 62px; }
-    .btn-back { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-field); color: var(--text-main); font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
-    .room-avatar-btn { width: 42px; height: 42px; font-size: 15px; flex-shrink: 0; cursor: pointer; }
-    .room-meta { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+    .room-header { padding: calc(10px + env(safe-area-inset-top)) 14px 10px; border-bottom: 1px solid var(--border); background: var(--bg-header); display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .btn-back { padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-field); color: var(--text-main); font-size: 13px; font-weight: 500; cursor: pointer; flex-shrink: 0; }
+    .room-meta { flex: 1; min-width: 0; }
     .room-meta.clickable { cursor: pointer; }
-    .room-title { font-weight: 700; font-size: 15px; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .room-sub { font-size: 12px; color: var(--text-muted); min-height: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+    .room-title { font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .room-sub { font-size: 12px; color: var(--text-muted); min-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .room-sub.typing { color: var(--accent); font-weight: 600; }
-
-    .room-menu-wrap { position: relative; flex-shrink: 0; }
-    .btn-room-dots { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-field); color: var(--text-main); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s; }
-    .btn-room-dots:hover { background: var(--bg-card-hover); }
-    .room-dropdown-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 195px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 6px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45); display: none; flex-direction: column; gap: 4px; z-index: 120; }
-    .room-dropdown-menu.open { display: flex; }
-    .room-dropdown-item { width: 100%; padding: 9px 12px; border-radius: 9px; border: none; background: transparent; color: var(--text-main); font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.12s; }
-    .room-dropdown-item:hover { background: var(--bg-card-hover); }
-    .room-dropdown-item.danger { color: var(--danger-text); }
-    .room-dropdown-item.danger:hover { background: var(--danger-bg); }
-
-    @media (max-width: 420px) {
-      .room-header { padding-left: 10px; padding-right: 10px; gap: 8px; }
-      .btn-back { padding: 7px 9px; font-size: 12px; }
-      .room-avatar-btn { width: 38px; height: 38px; font-size: 14px; }
-      .room-title { font-size: 14px; }
-    }
 
     /* Stranger / Contact Banner inside Chat */
     .stranger-banner { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--warn-bg); border-bottom: 1px solid rgba(245, 158, 11, 0.25); font-size: 12px; color: var(--warn-text); flex-shrink: 0; flex-wrap: wrap; }
@@ -320,21 +293,13 @@
     .crop-zoom-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 12px; color: var(--text-muted); }
     .crop-zoom-row input { flex: 1; accent-color: var(--accent); }
 
-    .peer-profile-center { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 14px; }
-    .peer-avatar-lg { width: 84px; height: 84px; font-size: 28px; margin-bottom: 10px; }
-    .peer-name { font-size: 18px; font-weight: 700; color: var(--text-main); }
-    .peer-age-line { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
     .peer-profile-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .peer-avatar-lg { width: 60px; height: 60px; font-size: 20px; }
+    .peer-name { font-size: 17px; font-weight: 700; }
     .peer-id { font-size: 12px; color: var(--text-muted); font-family: monospace; margin-top: 2px; }
     .peer-field { background: var(--bg-field); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
     .peer-field-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
     .peer-field-val { font-size: 14px; color: var(--text-main); word-break: break-word; }
-
-    .peer-actions-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 8px; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
-    .peer-action-btn { width: 100%; height: 42px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-field); color: var(--text-main); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: opacity 0.15s, background 0.15s; }
-    .peer-action-btn:hover { background: var(--bg-card-hover); }
-    .peer-action-btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
-    .peer-action-btn.danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
 
     /* Group Creation & Info */
     .member-select-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; margin-top: 6px; margin-bottom: 8px; }
@@ -355,11 +320,11 @@
   <div class="auth-overlay" id="authModal">
     <div class="auth-card">
       <h2>Вход / Регистрация</h2>
-      <p>Укажите Имя и Фамилию (только русские буквы) и личный пароль</p>
+      <p>Укажите Имя и Фамилию (только русские буквы) и пароль от 6 символов</p>
       <input type="text" id="authFirstName" class="input-field" placeholder="Имя (напр. Семён)" maxlength="20">
       <input type="text" id="authLastName" class="input-field" placeholder="Фамилия (напр. Иванов)" maxlength="24">
       <div class="auth-lang-hint" id="authLangHint"></div>
-      <input type="password" id="authPassword" class="input-field" placeholder="Личный пароль...">
+      <input type="password" id="authPassword" class="input-field" placeholder="Пароль (от 6 символов)...">
       <button type="button" class="btn-primary" id="authSubmitBtn">Войти в аккаунт</button>
       <div class="auth-error" id="authError">Неверный пароль для этих Имени и Фамилии!</div>
     </div>
@@ -385,10 +350,10 @@
         <div class="search-results" id="searchResults"></div>
       </div>
 
-      <!-- Tab 1: Чаты -->
+      <!-- Tab 1: Chats -->
       <div class="tab-panel active" id="panel-chats">
         <div class="chats-toolbar">
-          <span class="chats-toolbar-label">Чаты</span>
+          <span class="chats-toolbar-label">чаты</span>
           <button type="button" class="btn-create-group" id="openCreateGroupBtn">+ Группа</button>
         </div>
         <div class="scroll-list" id="chatsList">
@@ -396,89 +361,51 @@
         </div>
       </div>
 
-      <!-- Tab 2: Контакты & Blocked -->
+      <!-- Tab 2: Contacts & Blocked -->
       <div class="tab-panel" id="panel-contacts">
-        <div class="chats-toolbar">
-          <span class="chats-toolbar-label">Контакты</span>
-        </div>
         <div class="scroll-list" id="contactsList">
           <div class="empty-state">Список контактов пока пуст.<br>Найдите пользователя через «поиск человека» выше.</div>
         </div>
       </div>
 
-      <!-- Tab 3: Настройки -->
+      <!-- Tab 3: Profile -->
       <div class="tab-panel" id="panel-profile">
-        <div class="chats-toolbar">
-          <span class="chats-toolbar-label">Настройки</span>
-        </div>
-        <div class="settings-subnav" role="tablist" aria-label="Разделы настроек">
-          <button type="button" class="settings-subtab-btn active" data-settings-tab="general">Профиль</button>
-          <button type="button" class="settings-subtab-btn" data-settings-tab="security">Безопасность</button>
-        </div>
-
-        <!-- Settings Subtab: Профиль -->
-        <div class="settings-subpanel active" id="settings-sub-general">
-          <div class="profile-wrap">
-            <div class="profile-box">
-              <span class="profile-label">Фото профиля</span>
-              <div class="avatar-editor">
-                <div class="avatar profile-avatar-lg" id="profileAvatarPreview">?</div>
-                <div class="avatar-actions">
-                  <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
-                  <button type="button" class="btn-small" id="chooseAvatarBtn">Выбрать и обрезать</button>
-                  <button type="button" class="btn-small secondary" id="removeAvatarBtn">Удалить фото</button>
-                </div>
+        <div class="profile-wrap">
+          <div class="profile-box">
+            <span class="profile-label">Фото профиля</span>
+            <div class="avatar-editor">
+              <div class="avatar profile-avatar-lg" id="profileAvatarPreview">?</div>
+              <div class="avatar-actions">
+                <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
+                <button type="button" class="btn-small" id="chooseAvatarBtn">Выбрать и обрезать</button>
+                <button type="button" class="btn-small secondary" id="removeAvatarBtn">Удалить фото</button>
               </div>
-            </div>
-
-            <div class="profile-box">
-              <span class="profile-label">Ваш уникальный ID</span>
-              <div class="id-row">
-                <span class="id-text" id="profileIdText">-</span>
-                <button type="button" class="btn-small" id="copyIdBtn">Копировать</button>
-              </div>
-            </div>
-
-            <div class="profile-box">
-              <label class="profile-label" for="profileAgeInput">Возраст</label>
-              <input type="number" id="profileAgeInput" class="input-field" style="margin-bottom: 0;" placeholder="Например: 16" min="1" max="120">
-            </div>
-
-            <div class="profile-box">
-              <label class="profile-label" for="profilePhoneInput">Номер телефона</label>
-              <input type="tel" id="profilePhoneInput" class="input-field" style="margin-bottom: 0;" placeholder="+7 (999) 000-00-00" maxlength="24">
-            </div>
-
-            <div class="profile-box">
-              <label class="profile-label" for="profileBioInput">О себе</label>
-              <textarea id="profileBioInput" class="profile-textarea" placeholder="Напишите пару слов о себе..." maxlength="180"></textarea>
-              <button type="button" class="btn-primary" id="saveProfileBtn">Сохранить профиль</button>
-              <div class="save-status" id="profileSaveStatus"></div>
             </div>
           </div>
-        </div>
 
-        <!-- Settings Subtab: Безопасность -->
-        <div class="settings-subpanel" id="settings-sub-security">
-          <div class="profile-wrap">
-            <div class="profile-box">
-              <div style="font-size: 15px; font-weight: 700; margin-bottom: 4px;">Смена пароля</div>
-              <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.45;">
-                Для установки нового пароля обязательно подтвердите текущий пароль от аккаунта.
-              </p>
-
-              <label class="profile-label" for="secOldPasswordInput">Старый пароль</label>
-              <input type="password" id="secOldPasswordInput" class="input-field" placeholder="Введите текущий пароль">
-
-              <label class="profile-label" for="secNewPasswordInput">Новый пароль</label>
-              <input type="password" id="secNewPasswordInput" class="input-field" placeholder="Введите новый пароль">
-
-              <label class="profile-label" for="secConfirmPasswordInput">Повторите новый пароль</label>
-              <input type="password" id="secConfirmPasswordInput" class="input-field" style="margin-bottom: 6px;" placeholder="Повторите новый пароль">
-
-              <button type="button" class="btn-primary" id="changePasswordBtn">Обновить пароль</button>
-              <div class="save-status" id="securitySaveStatus"></div>
+          <div class="profile-box">
+            <span class="profile-label">Ваш уникальный ID</span>
+            <div class="id-row">
+              <span class="id-text" id="profileIdText">-</span>
+              <button type="button" class="btn-small" id="copyIdBtn">Копировать</button>
             </div>
+          </div>
+
+          <div class="profile-box">
+            <label class="profile-label" for="profileAgeInput">Возраст</label>
+            <input type="number" id="profileAgeInput" class="input-field" style="margin-bottom: 0;" placeholder="Например: 16" min="1" max="120">
+          </div>
+
+          <div class="profile-box">
+            <label class="profile-label" for="profilePhoneInput">Номер телефона</label>
+            <input type="tel" id="profilePhoneInput" class="input-field" style="margin-bottom: 0;" placeholder="+7 (999) 000-00-00" maxlength="24">
+          </div>
+
+          <div class="profile-box">
+            <label class="profile-label" for="profileBioInput">О себе</label>
+            <textarea id="profileBioInput" class="profile-textarea" placeholder="Напишите пару слов о себе..." maxlength="180"></textarea>
+            <button type="button" class="btn-primary" id="saveProfileBtn">Сохранить профиль</button>
+            <div class="save-status" id="profileSaveStatus"></div>
           </div>
         </div>
       </div>
@@ -496,14 +423,14 @@
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
           </svg>
-          <span>Чаты</span>
+          <span>чаты</span>
         </button>
         <button type="button" class="pill-tab-btn" data-tab="profile">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
-          <span>Настройки</span>
+          <span>наст</span>
         </button>
       </nav>
     </section>
@@ -517,15 +444,12 @@
       <div id="roomActiveView" style="display: none; flex: 1; flex-direction: column; height: 100%; min-height: 0;">
         <div class="room-header">
           <button type="button" class="btn-back" id="backBtn">← Назад</button>
-          <div class="avatar room-avatar-btn" id="roomAvatar">?</div>
-          <div class="room-meta clickable" id="roomMeta">
+          <div class="avatar" id="roomAvatar">?</div>
+          <div class="room-meta" id="roomMeta">
             <div class="room-title" id="roomTitle">Чат</div>
             <div class="room-sub" id="roomSub">Личный диалог</div>
           </div>
-          <div class="room-menu-wrap" id="roomMenuWrap">
-            <button type="button" class="btn-room-dots" id="roomMenuBtn" aria-label="Быстрые действия" title="Действия">⋮</button>
-            <div class="room-dropdown-menu" id="roomDropdownMenu"></div>
-          </div>
+          <div class="btn-group" id="roomHeaderActions"></div>
         </div>
 
         <div class="stranger-banner" id="strangerBanner">
@@ -578,27 +502,24 @@
   <!-- Peer Profile Modal -->
   <div class="modal-overlay" id="peerProfileModal">
     <div class="modal-box">
-      <div class="peer-profile-center">
+      <div class="peer-profile-head">
         <div class="avatar peer-avatar-lg" id="peerProfileAvatar">?</div>
-        <div class="peer-name" id="peerProfileName">Пользователь</div>
-        <div class="peer-age-line" id="peerProfileAge">Возраст: не указан</div>
+        <div>
+          <div class="peer-name" id="peerProfileName">Пользователь</div>
+          <div class="peer-id" id="peerProfileId">-</div>
+        </div>
       </div>
       <div class="peer-field">
-        <div class="peer-field-label">Телефон</div>
+        <div class="peer-field-label">Возраст</div>
+        <div class="peer-field-val" id="peerProfileAge">Не указан</div>
+      </div>
+      <div class="peer-field">
+        <div class="peer-field-label">Номер телефона</div>
         <div class="peer-field-val" id="peerProfilePhone">Не указан</div>
-      </div>
-      <div class="peer-field">
-        <div class="peer-field-label">ID</div>
-        <div class="peer-field-val" style="font-family: monospace;" id="peerProfileId">-</div>
       </div>
       <div class="peer-field">
         <div class="peer-field-label">О себе</div>
         <div class="peer-field-val" id="peerProfileBio">Не указано</div>
-      </div>
-      <div class="peer-actions-card" id="peerActionsCard">
-        <button type="button" class="peer-action-btn danger" id="peerActionDeleteChatBtn">Удалить чат</button>
-        <button type="button" class="peer-action-btn danger" id="peerActionBlockBtn">Заблокать</button>
-        <button type="button" class="peer-action-btn primary" id="peerActionContactBtn">В контакты</button>
       </div>
       <div class="modal-btns">
         <button type="button" class="modal-btn modal-btn-ok" id="peerProfileCloseBtn">Закрыть</button>
@@ -656,8 +577,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getDatabase, ref, get, set, push, update, remove, onValue, onChildAdded, onChildChanged, onChildRemoved, off } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDYHr0tzOf1to5AalY0DYBnWr3VAV7QC2Q",
@@ -670,8 +591,8 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
     const auth = getAuth(app);
+    const db = getDatabase(app);
 
     /* Theme switcher */
     const themeToggleBtn = document.getElementById("themeToggleBtn");
@@ -699,6 +620,7 @@
     }
 
     let myUser = JSON.parse(localStorage.getItem("chat_user_profile") || "null");
+    let pendingAuthName = "";
     let activeChatId = null;
     let activeOtherId = null;
     let activeOtherName = "";
@@ -713,8 +635,8 @@
     let otherTypingActive = false;
     let typingTimeout = null;
     let lastRenderedMsgMeta = null;
-    let openedPeerProfileUid = null;
-    let isManualAuthFlow = false;
+    let dbListenersStarted = false;
+    let activeSessionToken = 0;
     const msgsCache = {};
 
     const authModal = document.getElementById("authModal");
@@ -737,8 +659,7 @@
     const roomMeta = document.getElementById("roomMeta");
     const roomTitle = document.getElementById("roomTitle");
     const roomSub = document.getElementById("roomSub");
-    const roomMenuBtn = document.getElementById("roomMenuBtn");
-    const roomDropdownMenu = document.getElementById("roomDropdownMenu");
+    const roomHeaderActions = document.getElementById("roomHeaderActions");
     const strangerBanner = document.getElementById("strangerBanner");
     const messagesContainer = document.getElementById("messagesContainer");
     const messageInput = document.getElementById("messageInput");
@@ -755,11 +676,14 @@
     const saveProfileBtn = document.getElementById("saveProfileBtn");
     const profileSaveStatus = document.getElementById("profileSaveStatus");
 
-    const secOldPasswordInput = document.getElementById("secOldPasswordInput");
-    const secNewPasswordInput = document.getElementById("secNewPasswordInput");
-    const secConfirmPasswordInput = document.getElementById("secConfirmPasswordInput");
-    const changePasswordBtn = document.getElementById("changePasswordBtn");
-    const securitySaveStatus = document.getElementById("securitySaveStatus");
+    function showAuthError(msg) {
+      authError.textContent = msg;
+      authError.style.display = "block";
+    }
+
+    function hideAuthError() {
+      authError.style.display = "none";
+    }
 
     /* Cyrillic-only filter for First & Last Name */
     let authHintTimer = null;
@@ -776,10 +700,11 @@
       }
     }
 
-    authFirstName.addEventListener("input", () => sanitizeCyrillicName(authFirstName));
-    authLastName.addEventListener("input", () => sanitizeCyrillicName(authLastName));
+    authFirstName.addEventListener("input", () => { hideAuthError(); sanitizeCyrillicName(authFirstName); });
+    authLastName.addEventListener("input", () => { hideAuthError(); sanitizeCyrillicName(authLastName); });
+    authPassword.addEventListener("input", hideAuthError);
 
-function escapeHtml(str) {
+    function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -794,8 +719,9 @@ function escapeHtml(str) {
       return "u_" + `${f}_${l}`.replace(/_+/g, "_");
     }
 
-    function getAuthEmail(userId) {
-      return `${userId}@messenger.local`;
+    function userIdFromEmail(email) {
+      if (!email || !email.includes("@")) return "";
+      return email.split("@")[0].trim().toLowerCase();
     }
 
     function getInitials(name) {
@@ -824,28 +750,6 @@ function escapeHtml(str) {
       return profile.name || fallbackName || uid || "Чат";
     }
 
-    function findDirectChatIdWithUser(targetUid) {
-      if (!myUser || !targetUid) return null;
-      if (activeChatId && !activeIsGroup && activeOtherId === targetUid) {
-        return activeChatId;
-      }
-      return Object.keys(allChatsCache || {}).find((id) => {
-        const c = allChatsCache[id];
-        if (!c || c.type === "group") return false;
-        const m = c.members || {};
-        return Boolean(m[myUser.id] && m[targetUid] && Object.keys(m).length === 2);
-      }) || null;
-    }
-
-    function syncOtherBlockedMeState() {
-      if (!myUser || activeIsGroup || !activeOtherId) {
-        otherUserBlockedMe = false;
-        return;
-      }
-      const otherData = allUsersCache[activeOtherId] || {};
-      otherUserBlockedMe = Boolean(otherData.blocked && otherData.blocked[myUser.id]);
-    }
-
     document.querySelectorAll(".pill-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const targetTab = btn.dataset.tab;
@@ -855,79 +759,79 @@ function escapeHtml(str) {
       });
     });
 
-    document.querySelectorAll(".settings-subtab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const sub = btn.dataset.settingsTab;
-        document.querySelectorAll(".settings-subtab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".settings-subpanel").forEach((p) => p.classList.toggle("active", p.id === `settings-sub-${sub}`));
-        if (sub === "security" && securitySaveStatus) {
-          securitySaveStatus.textContent = "";
-          securitySaveStatus.classList.remove("error");
-        }
-      });
-    });
-
     onAuthStateChanged(auth, async (fbUser) => {
-      if (isManualAuthFlow) return;
-      if (fbUser && fbUser.email) {
-        const restoredId = fbUser.email.split("@")[0];
-        let canonicalName = (myUser && myUser.id === restoredId && myUser.name) ? myUser.name : restoredId;
-        try {
-          const snap = await get(ref(db, `users/${restoredId}`));
-          if (snap.exists() && snap.val().name) {
-            canonicalName = snap.val().name;
-          }
-        } catch {}
-        myUser = { id: restoredId, name: canonicalName };
-        localStorage.setItem("chat_user_profile", JSON.stringify(myUser));
-        authModal.style.display = "none";
-        userPill.textContent = myUser.name;
-        initApp();
-      } else if (!myUser || !myUser.id || !myUser.name) {
+      if (!fbUser) {
+        stopDbListeners();
+        localStorage.removeItem("chat_user_profile");
+        myUser = null;
+        userPill.textContent = "...";
         authModal.style.display = "flex";
+        return;
       }
+
+      const uid = userIdFromEmail(fbUser.email) || (myUser && myUser.id) || fbUser.uid;
+      const snap = await get(ref(db, `users/${uid}`));
+      const existing = snap.exists() ? snap.val() : {};
+      const resolvedName = existing.name || pendingAuthName || (myUser && myUser.name) || uid;
+
+      if (!snap.exists()) {
+        await set(ref(db, `users/${uid}`), {
+          id: uid,
+          name: resolvedName,
+          age: "",
+          phone: "",
+          bio: "",
+          photo: "",
+          createdAt: Date.now()
+        });
+      }
+
+      myUser = { id: uid, name: resolvedName, authUid: fbUser.uid };
+      pendingAuthName = "";
+      localStorage.setItem("chat_user_profile", JSON.stringify(myUser));
+      userPill.textContent = myUser.name;
+      authModal.style.display = "none";
+      initApp();
     });
 
     authSubmitBtn.addEventListener("click", handleAuth);
     authPassword.addEventListener("keydown", (e) => { if (e.key === "Enter") handleAuth(); });
 
-    logoutBtn.addEventListener("click", async () => {
-      if (!myUser) return;
+    function stopDbListeners() {
+      activeSessionToken += 1;
       clearTimeout(typingTimeout);
-      await setTypingState(false);
       cleanupRoomListeners();
-      off(ref(db, "users"));
-      off(ref(db, "chats"));
-
-      try {
-        await signOut(auth);
-      } catch {}
-
-      localStorage.removeItem("chat_user_profile");
-      myUser = null;
+      if (dbListenersStarted) {
+        off(ref(db, "users"));
+        off(ref(db, "chats"));
+        dbListenersStarted = false;
+      }
       allChatsCache = {};
       allUsersCache = {};
       myContacts = {};
       myBlocked = {};
       otherUserBlockedMe = false;
       Object.keys(msgsCache).forEach((k) => delete msgsCache[k]);
-
       chatsList.innerHTML = `<div class="empty-state">У вас пока нет активных диалогов.<br>Найдите человека через «поиск человека» выше или создайте группу.</div>`;
       contactsList.innerHTML = `<div class="empty-state">Список контактов пока пуст.<br>Найдите пользователя через «поиск человека» выше.</div>`;
       searchResults.style.display = "none";
       searchInput.value = "";
-      authPassword.value = "";
-      authError.style.display = "none";
-
       document.getElementById("appContainer").classList.remove("in-room");
       roomScreen.classList.remove("open");
       roomActiveView.style.display = "none";
       roomPlaceholder.style.display = "flex";
-      authModal.style.display = "flex";
+    }
+
+    logoutBtn.addEventListener("click", async () => {
+      if (!auth.currentUser && !myUser) return;
+      await setTypingState(false);
+      await signOut(auth);
+      authPassword.value = "";
+      hideAuthError();
     });
 
     async function handleAuth() {
-      authError.style.display = "none";
+      hideAuthError();
       sanitizeCyrillicName(authFirstName);
       sanitizeCyrillicName(authLastName);
       const firstName = authFirstName.value.trim().replace(/\s+/g, " ");
@@ -940,74 +844,54 @@ function escapeHtml(str) {
       }
 
       if (pass.length < 6) {
-        authError.textContent = "Пароль должен быть не короче 6 символов";
-        authError.style.display = "block";
+        showAuthError("Пароль должен быть не короче 6 символов!");
         return;
       }
 
       const fullName = `${firstName} ${lastName}`;
       const userId = normalizeUserId(firstName, lastName);
-      const email = getAuthEmail(userId);
-      const userRef = ref(db, `users/${userId}`);
-     let snap;
-try {
-  await signInWithEmailAndPassword(auth, email, pass);
-  snap = await get(userRef);
-} catch (err) {
-  if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
-    await createUserWithEmailAndPassword(auth, email, pass);
-    await set(userRef, {
-      name: firstName,
-      surname: lastName,
-      createdAt: Date.now()
-    });
-    snap = await get(userRef);
-  } else {
-    throw err;
-  }
-}
+      const authEmail = `${userId}@messenger.local`;
+      pendingAuthName = fullName;
 
-      let canonicalName = fullName;
-      isManualAuthFlow = true;
+      authSubmitBtn.disabled = true;
       try {
+        let cred;
+        try {
+          cred = await signInWithEmailAndPassword(auth, authEmail, pass);
+        } catch (signInErr) {
+          pendingAuthName = "";
+          if (signInErr.code === "auth/invalid-credential" || signInErr.code === "auth/wrong-password") {
+            showAuthError("Неверный пароль для этих Имени и Фамилии!");
+            return;
+          }
+          if (signInErr.code === "auth/user-not-found") {
+            pendingAuthName = fullName;
+            cred = await createUserWithEmailAndPassword(auth, authEmail, pass);
+          } else {
+            showAuthError("Ошибка входа: " + (signInErr.code || signInErr.message));
+            return;
+          }
+        }
+
+        const userRef = ref(db, `users/${userId}`);
+        const snap = await get(userRef);
+        let canonicalName = fullName;
+
         if (snap.exists()) {
           const data = snap.val();
           canonicalName = data.name || fullName;
-          try {
-            await signInWithEmailAndPassword(auth, email, pass);
-          } catch (err) {
-            if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
-              if (data.password && data.password === pass) {
-                await createUserWithEmailAndPassword(auth, email, pass);
-                await update(userRef, { password: null });
-              } else {
-                authError.textContent = "Неверный пароль для этих Имени и Фамилии!";
-                authError.style.display = "block";
-                return;
-              }
-            } else {
-              authError.textContent = "Неверный пароль для этих Имени и Фамилии!";
-              authError.style.display = "block";
-              return;
-            }
-          }
+          await update(userRef, {
+            id: userId,
+            firstName,
+            lastName,
+            name: canonicalName
+          });
         } else {
-          try {
-            await createUserWithEmailAndPassword(auth, email, pass);
-          } catch (err) {
-            if (err.code === "auth/email-already-in-use") {
-              await signInWithEmailAndPassword(auth, email, pass);
-            } else {
-              authError.textContent = err.message || "Ошибка регистрации";
-              authError.style.display = "block";
-              return;
-            }
-          }
           await set(userRef, {
             id: userId,
             firstName,
             lastName,
-            name: fullName,
+            name: canonicalName,
             age: "",
             phone: "",
             bio: "",
@@ -1015,15 +899,16 @@ try {
             createdAt: Date.now()
           });
         }
-      } finally {
-        isManualAuthFlow = false;
-      }
 
-      myUser = { id: userId, name: canonicalName };
-      localStorage.setItem("chat_user_profile", JSON.stringify(myUser));
-      authModal.style.display = "none";
-      userPill.textContent = myUser.name;
-      initApp();
+        myUser = { id: userId, name: canonicalName, authUid: cred.user.uid };
+        pendingAuthName = "";
+        localStorage.setItem("chat_user_profile", JSON.stringify(myUser));
+        authModal.style.display = "none";
+        userPill.textContent = myUser.name;
+        initApp();
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
     }
 
     function syncProfileInputs() {
@@ -1035,63 +920,6 @@ try {
       profileBioInput.value = u.bio || "";
       renderAvatarContent(profileAvatarPreview, myUser.name, u.photo || "");
     }
-
-    /* Security: Change Password with old password verification */
-    let securityStatusTimer = null;
-    function setSecurityStatus(msg, isError = false) {
-      if (!securitySaveStatus) return;
-      securitySaveStatus.textContent = msg;
-      securitySaveStatus.classList.toggle("error", Boolean(isError));
-      clearTimeout(securityStatusTimer);
-      if (msg) {
-        securityStatusTimer = setTimeout(() => {
-          securitySaveStatus.textContent = "";
-          securitySaveStatus.classList.remove("error");
-        }, 3000);
-      }
-    }
-
-    async function handlePasswordChange() {
-      if (!myUser) return;
-      const oldPass = secOldPasswordInput.value;
-      const newPass = secNewPasswordInput.value;
-      const confirmPass = secConfirmPasswordInput.value;
-
-      if (!oldPass || !newPass || !confirmPass) {
-        setSecurityStatus("Заполните все поля пароля", true);
-        return;
-      }
-      if (newPass.length < 6) {
-        setSecurityStatus("Новый пароль должен быть не короче 6 символов", true);
-        return;
-      }
-      if (newPass !== confirmPass) {
-        setSecurityStatus("Новый пароль и подтверждение не совпадают", true);
-        return;
-      }
-      if (oldPass === newPass) {
-        setSecurityStatus("Новый пароль должен отличаться от старого", true);
-        return;
-      }
-
-      const email = getAuthEmail(myUser.id);
-      try {
-        const cred = await signInWithEmailAndPassword(auth, email, oldPass);
-        await updatePassword(cred.user, newPass);
-        await update(ref(db, `users/${myUser.id}`), { password: null });
-        secOldPasswordInput.value = "";
-        secNewPasswordInput.value = "";
-        secConfirmPasswordInput.value = "";
-        setSecurityStatus("Пароль успешно изменён!", false);
-      } catch {
-        setSecurityStatus("Старый пароль введён неверно", true);
-      }
-    }
-
-    changePasswordBtn.addEventListener("click", handlePasswordChange);
-    secConfirmPasswordInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handlePasswordChange();
-    });
 
     /* Avatar Cropper (supports both User Profile and Group Avatar) */
     const cropModal = document.getElementById("cropModal");
@@ -1263,11 +1091,13 @@ try {
     });
 
     function initApp() {
-      off(ref(db, "users"));
-      off(ref(db, "chats"));
+      if (!myUser || dbListenersStarted) return;
+      dbListenersStarted = true;
+      const sessionToken = activeSessionToken;
+      const activeUserId = myUser.id;
 
       onValue(ref(db, "users"), (snap) => {
-        if (!myUser) return;
+        if (sessionToken !== activeSessionToken || !myUser || myUser.id !== activeUserId) return;
         allUsersCache = snap.val() || {};
         const meData = allUsersCache[myUser.id];
         if (meData) {
@@ -1281,12 +1111,7 @@ try {
         }
 
         if (activeChatId) {
-          syncOtherBlockedMeState();
           updateRoomHeaderUI();
-        }
-
-        if (document.getElementById("peerProfileModal").style.display === "flex" && openedPeerProfileUid) {
-          refreshPeerProfileModal(openedPeerProfileUid);
         }
 
         if (document.getElementById("panel-profile").classList.contains("active")) {
@@ -1300,7 +1125,7 @@ try {
       });
 
       onValue(ref(db, "chats"), (snap) => {
-        if (!myUser) return;
+        if (sessionToken !== activeSessionToken || !myUser || myUser.id !== activeUserId) return;
         allChatsCache = snap.val() || {};
         const currentChat = activeChatId ? allChatsCache[activeChatId] : null;
         if (activeChatId && (!currentChat || !currentChat.members || !currentChat.members[myUser.id])) {
@@ -1311,14 +1136,10 @@ try {
           roomActiveView.style.display = "none";
           roomPlaceholder.style.display = "flex";
         } else if (activeChatId && currentChat) {
-          syncOtherBlockedMeState();
           updateRoomHeaderUI();
           if (document.getElementById("groupInfoModal").style.display === "flex" && currentChat.type === "group") {
             renderGroupInfoModal(activeChatId);
           }
-        }
-        if (document.getElementById("peerProfileModal").style.display === "flex" && openedPeerProfileUid) {
-          refreshPeerProfileModal(openedPeerProfileUid);
         }
         renderMyChats(allChatsCache);
       });
@@ -1542,21 +1363,12 @@ try {
       const savedName = customName.trim() || baseName;
       await update(ref(db, `users/${myUser.id}/contacts`), { [targetId]: savedName });
       await remove(ref(db, `users/${myUser.id}/blocked/${targetId}`));
-      myContacts = { ...myContacts, [targetId]: savedName };
-      const nextBlocked = { ...myBlocked };
-      delete nextBlocked[targetId];
-      myBlocked = nextBlocked;
-      syncOtherBlockedMeState();
       updateRoomHeaderUI();
     }
 
     async function removeContact(targetId) {
       if (!myUser || !targetId) return;
       await remove(ref(db, `users/${myUser.id}/contacts/${targetId}`));
-      const nextContacts = { ...myContacts };
-      delete nextContacts[targetId];
-      myContacts = nextContacts;
-      syncOtherBlockedMeState();
       updateRoomHeaderUI();
     }
 
@@ -1566,21 +1378,12 @@ try {
       if (!ok) return;
       await update(ref(db, `users/${myUser.id}/blocked`), { [targetId]: true });
       await remove(ref(db, `users/${myUser.id}/contacts/${targetId}`));
-      myBlocked = { ...myBlocked, [targetId]: true };
-      const nextContacts = { ...myContacts };
-      delete nextContacts[targetId];
-      myContacts = nextContacts;
-      syncOtherBlockedMeState();
       updateRoomHeaderUI();
     }
 
     async function unblockUser(targetId) {
       if (!myUser || !targetId) return;
       await remove(ref(db, `users/${myUser.id}/blocked/${targetId}`));
-      const nextBlocked = { ...myBlocked };
-      delete nextBlocked[targetId];
-      myBlocked = nextBlocked;
-      syncOtherBlockedMeState();
       updateRoomHeaderUI();
       if (activeChatId && activeOtherId === targetId && !activeIsGroup) {
         const currentTitle = getDisplayUserName(targetId, activeOtherName);
@@ -1604,8 +1407,8 @@ try {
       await remove(ref(db, `chats/${chatId}`));
     }
 
-    function refreshPeerProfileModal(uid, fallbackName = "") {
-      if (!uid || !myUser) return;
+    function openPeerProfile(uid, fallbackName = "") {
+      if (!uid) return;
       const u = allUsersCache[uid] || {};
       const realName = u.name || fallbackName || uid;
       const customAlias = getContactCustomName(uid);
@@ -1615,88 +1418,24 @@ try {
       document.getElementById("peerProfileId").textContent = u.id || uid;
       renderAvatarContent(document.getElementById("peerProfileAvatar"), realName, u.photo || "");
 
-      const ageText = u.age !== undefined && u.age !== null && String(u.age).trim() !== ""
-        ? `Возраст: ${u.age}`
-        : "Возраст: не указан";
-      document.getElementById("peerProfileAge").textContent = ageText;
+      const ageVal = u.age !== undefined && u.age !== null && String(u.age).trim() !== "" ? `${u.age}` : "Не указан";
+      document.getElementById("peerProfileAge").textContent = ageVal;
       document.getElementById("peerProfilePhone").textContent = u.phone && u.phone.trim() ? u.phone.trim() : "Не указан";
       document.getElementById("peerProfileBio").textContent = u.bio && u.bio.trim() ? u.bio.trim() : "Не указано";
 
-      const isContact = Boolean(myContacts[uid]);
-      const isBlocked = Boolean(myBlocked[uid]);
-      const targetChatId = findDirectChatIdWithUser(uid);
-
-      const delBtn = document.getElementById("peerActionDeleteChatBtn");
-      const blockBtn = document.getElementById("peerActionBlockBtn");
-      const contactBtn = document.getElementById("peerActionContactBtn");
-
-      delBtn.style.display = targetChatId ? "flex" : "none";
-      delBtn.onclick = async () => {
-        if (!targetChatId) return;
-        document.getElementById("peerProfileModal").style.display = "none";
-        openedPeerProfileUid = null;
-        await deleteChat(targetChatId);
-      };
-
-      blockBtn.textContent = isBlocked ? "Разблокать" : "Заблокать";
-      blockBtn.onclick = async () => {
-        if (isBlocked) {
-          await unblockUser(uid);
-        } else {
-          await blockUser(uid);
-        }
-        refreshPeerProfileModal(uid, fallbackName);
-      };
-
-      contactBtn.textContent = isContact ? "Убрать из контактов" : "В контакты";
-      contactBtn.classList.toggle("primary", !isContact);
-      contactBtn.onclick = async () => {
-        if (isContact) {
-          await removeContact(uid);
-        } else {
-          await addContact(uid, realName);
-        }
-        refreshPeerProfileModal(uid, fallbackName);
-      };
-    }
-
-    function openPeerProfile(uid, fallbackName = "") {
-      if (!uid) return;
-      openedPeerProfileUid = uid;
-      refreshPeerProfileModal(uid, fallbackName);
       document.getElementById("peerProfileModal").style.display = "flex";
     }
 
     document.getElementById("peerProfileCloseBtn").addEventListener("click", () => {
       document.getElementById("peerProfileModal").style.display = "none";
-      openedPeerProfileUid = null;
     });
 
-    function openActiveRoomProfile() {
+    roomMeta.addEventListener("click", () => {
       if (!activeChatId) return;
-      closeRoomDropdown();
       if (activeIsGroup) {
         renderGroupInfoModal(activeChatId);
       } else if (activeOtherId) {
         openPeerProfile(activeOtherId, activeOtherName);
-      }
-    }
-
-    roomMeta.addEventListener("click", openActiveRoomProfile);
-    roomAvatar.addEventListener("click", openActiveRoomProfile);
-
-    function closeRoomDropdown() {
-      roomDropdownMenu.classList.remove("open");
-    }
-
-    roomMenuBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      roomDropdownMenu.classList.toggle("open");
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!document.getElementById("roomMenuWrap").contains(e.target)) {
-        closeRoomDropdown();
       }
     });
 
@@ -1708,16 +1447,23 @@ try {
       }
 
       const compactQuery = query.replace(/[\s_-]+/g, "");
-      const matches = Object.values(allUsersCache).filter((u) => {
-        if (!u || u.id === myUser.id) return false;
-        const nameMatch = (u.name || "").toLowerCase().includes(query);
-        const idMatch = (u.id || "").toLowerCase().includes(query) ||
-          (u.id || "").toLowerCase().replace(/_/g, "").includes(compactQuery);
-        return nameMatch || idMatch;
-      });
+      const matches = Object.entries(allUsersCache)
+        .map(([key, u]) => ({ ...(u || {}), id: (u && u.id) || key }))
+        .filter((u) => {
+          if (!u || !u.id || u.id === myUser.id) return false;
+          const fullName = (u.name || `${u.firstName || ""} ${u.lastName || ""}`).toLowerCase();
+          const idStr = u.id.toLowerCase();
+          const compactId = idStr.replace(/_/g, "");
+          return (
+            fullName.includes(query) ||
+            idStr.includes(query) ||
+            (compactQuery && compactId.includes(compactQuery))
+          );
+        });
 
       if (!matches.length) {
-        searchResults.style.display = "none";
+        searchResults.innerHTML = `<div class="search-user-item"><div class="search-user-meta"><div class="search-user-sub">Никого не найдено</div></div></div>`;
+        searchResults.style.display = "flex";
         return;
       }
 
@@ -1726,7 +1472,8 @@ try {
       matches.forEach((u) => {
         const isContact = Boolean(myContacts[u.id]);
         const isBlocked = Boolean(myBlocked[u.id]);
-        const shownName = getDisplayUserName(u.id, u.name);
+        const rawFullName = u.name || `${u.firstName || ""} ${u.lastName || ""}`.trim() || u.id;
+        const shownName = getDisplayUserName(u.id, rawFullName);
 
         const item = document.createElement("div");
         item.className = "search-user-item";
@@ -1735,7 +1482,7 @@ try {
         meta.className = "search-user-meta";
         meta.innerHTML = `
           <div class="search-user-name">${escapeHtml(shownName)}</div>
-          <div class="search-user-sub">${escapeHtml(u.id)}${u.phone ? " · " + escapeHtml(u.phone) : ""}</div>
+          <div class="search-user-sub">ID: ${escapeHtml(u.id)}${u.phone ? " · " + escapeHtml(u.phone) : ""}</div>
         `;
 
         const btns = document.createElement("div");
@@ -1751,13 +1498,13 @@ try {
         cBtn.type = "button";
         cBtn.className = "btn-small secondary";
         cBtn.textContent = isContact ? "В конт." : "+ Конт.";
-        cBtn.onclick = () => isContact ? removeContact(u.id) : addContact(u.id, u.name);
+        cBtn.onclick = () => (isContact ? removeContact(u.id) : addContact(u.id, rawFullName));
 
         const bBtn = document.createElement("button");
         bBtn.type = "button";
         bBtn.className = "btn-small danger";
         bBtn.textContent = isBlocked ? "Разблок" : "Блок";
-        bBtn.onclick = () => isBlocked ? unblockUser(u.id) : blockUser(u.id);
+        bBtn.onclick = () => (isBlocked ? unblockUser(u.id) : blockUser(u.id));
 
         btns.appendChild(chatBtn);
         btns.appendChild(cBtn);
@@ -1984,18 +1731,6 @@ try {
         });
     }
 
-    function addDropdownMenuItem(label, onClick, isDanger = false) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `room-dropdown-item${isDanger ? " danger" : ""}`;
-      btn.textContent = label;
-      btn.onclick = () => {
-        closeRoomDropdown();
-        onClick();
-      };
-      roomDropdownMenu.appendChild(btn);
-    }
-
     function updateRoomHeaderUI() {
       if (!activeChatId || !myUser) return;
       const currentChatId = activeChatId;
@@ -2023,17 +1758,35 @@ try {
         } else {
           roomSub.classList.remove("typing");
           roomSub.textContent = isCreator
-            ? `Участников: ${memberIds.length} · Вы создатель`
-            : `Участников: ${memberIds.length} · Участники`;
+            ? `Участников: ${memberIds.length} · Вы создатель (нажмите для настроек)`
+            : `Участников: ${memberIds.length} · Нажмите для списка`;
         }
 
         strangerBanner.classList.remove("visible");
-        roomDropdownMenu.innerHTML = "";
+        roomHeaderActions.innerHTML = "";
 
-        addDropdownMenuItem(isCreator ? "Настройки группы" : "Участники группы", () => renderGroupInfoModal(currentChatId));
-        addDropdownMenuItem("Выйти из группы", () => leaveGroup(currentChatId), true);
+        const infoBtn = document.createElement("button");
+        infoBtn.type = "button";
+        infoBtn.className = "btn-small secondary";
+        infoBtn.textContent = isCreator ? "Настройки" : "Участники";
+        infoBtn.onclick = () => renderGroupInfoModal(currentChatId);
+
+        const leaveBtn = document.createElement("button");
+        leaveBtn.type = "button";
+        leaveBtn.className = "btn-small danger";
+        leaveBtn.textContent = "Выйти";
+        leaveBtn.onclick = () => leaveGroup(currentChatId);
+
+        roomHeaderActions.appendChild(infoBtn);
+        roomHeaderActions.appendChild(leaveBtn);
+
         if (isCreator) {
-          addDropdownMenuItem("Удалить группу", () => deleteChat(currentChatId), true);
+          const delGroupBtn = document.createElement("button");
+          delGroupBtn.type = "button";
+          delGroupBtn.className = "btn-small danger";
+          delGroupBtn.textContent = "Удалить";
+          delGroupBtn.onclick = () => deleteChat(currentChatId);
+          roomHeaderActions.appendChild(delGroupBtn);
         }
 
         messageInput.disabled = false;
@@ -2064,24 +1817,34 @@ try {
         roomSub.textContent = parts.join(" · ") || "Личный диалог";
       }
 
-      roomDropdownMenu.innerHTML = "";
+      roomHeaderActions.innerHTML = "";
       if (activeOtherId && activeOtherId !== myUser.id) {
-        addDropdownMenuItem("Профиль собеседника", () => openPeerProfile(activeOtherId, rawName));
-        addDropdownMenuItem(
-          isContact ? "Убрать из контактов" : "В контакты",
-          () => isContact ? removeContact(activeOtherId) : addContact(activeOtherId, rawName)
-        );
-        addDropdownMenuItem(
-          isBlocked ? "Разблокать" : "Заблокать",
-          () => isBlocked ? unblockUser(activeOtherId) : blockUser(activeOtherId),
-          !isBlocked
-        );
+        const cBtn = document.createElement("button");
+        cBtn.type = "button";
+        cBtn.className = "btn-small secondary";
+        cBtn.textContent = isContact ? "В контактах" : "+ Контакт";
+        cBtn.onclick = () => isContact ? removeContact(activeOtherId) : addContact(activeOtherId, rawName);
+
+        const bBtn = document.createElement("button");
+        bBtn.type = "button";
+        bBtn.className = "btn-small danger";
+        bBtn.textContent = isBlocked ? "Разблок" : "Блок";
+        bBtn.onclick = () => isBlocked ? unblockUser(activeOtherId) : blockUser(activeOtherId);
+
+        roomHeaderActions.appendChild(cBtn);
+        roomHeaderActions.appendChild(bBtn);
       }
-      addDropdownMenuItem("Удалить чат", () => deleteChat(currentChatId), true);
+
+      const delChatBtn = document.createElement("button");
+      delChatBtn.type = "button";
+      delChatBtn.className = "btn-small danger";
+      delChatBtn.textContent = "Удалить чат";
+      delChatBtn.onclick = () => deleteChat(currentChatId);
+      roomHeaderActions.appendChild(delChatBtn);
 
       if (activeOtherId && activeOtherId !== myUser.id && !isContact && !isBlocked) {
         strangerBanner.classList.add("visible");
-        document.getElementById("strangerBannerText").textContent = `${displayName} — незнакомый пользователь, не в контактах`;
+        document.getElementById("strangerBannerText").textContent = `${displayName} — нет в контактах`;
       } else {
         strangerBanner.classList.remove("visible");
       }
@@ -2111,11 +1874,9 @@ try {
     function cleanupRoomListeners() {
       if (activeMsgsRef) { off(activeMsgsRef); activeMsgsRef = null; }
       if (activeTypingRef) { off(activeTypingRef); activeTypingRef = null; }
-      closeRoomDropdown();
       activeChatId = null;
       activeOtherId = null;
       activeIsGroup = false;
-      otherUserBlockedMe = false;
       otherTypingActive = false;
       lastRenderedMsgMeta = null;
     }
@@ -2130,7 +1891,8 @@ try {
         : (otherId || Object.keys(chatObj.members || {}).find((u) => u !== myUser.id) || "");
       activeOtherName = title;
 
-      syncOtherBlockedMeState();
+      const otherData = allUsersCache[activeOtherId] || {};
+      otherUserBlockedMe = !activeIsGroup && Boolean(otherData.blocked && otherData.blocked[myUser.id]);
 
       roomPlaceholder.style.display = "none";
       roomActiveView.style.display = "flex";
